@@ -15,7 +15,7 @@ repos:
       - id: forbid-tabs
       - id: remove-tabs
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.1
+    rev: v0.24.2
     hooks:
       - id: markdownlint-cli2
   - repo: local
@@ -26,5 +26,5 @@ repos:
         entry: bash scripts/pre-commit-prettier.sh
         files: ^.*\.(astro|js|mjs|cjs|ts|css|html|json|md|yml|yaml)$
         additional_dependencies:
-          - prettier@3.9.6
-          - prettier-plugin-astro@0.14.1
+          - prettier@3.10.1
+          - prettier-plugin-astro@1.1.2

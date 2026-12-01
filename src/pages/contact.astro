@@ -10,12 +10,16 @@ const FORMSPREE_FORM_ID = "xkodpnqr";
     <h1 class="text-5xl font-semibold tracking-tight text-[var(--color-ink)] sm:text-6xl">Contact</h1>
     <p class="mt-4 text-[var(--color-muted)]">Have a question or an idea? Just want to reach out? Send a note and I’ll get back to you.</p>
 
-    <div id="formSuccess" hidden class="mt-8 rounded-md border border-emerald-600/20 bg-emerald-50 px-4 py-3 text-emerald-900">Thanks for your submission!</div>
+    <div id="formSuccess" hidden class="mt-8 rounded-md border border-emerald-600/20 bg-emerald-50 px-4 py-3 text-emerald-900">
+      Thanks for your submission!
+    </div>
     <div id="formError" hidden class="mt-8 rounded-md border border-red-600/20 bg-red-50 px-4 py-3 text-red-900"></div>
 
     <form id="contactForm" class="mt-8 space-y-5" action={`https://formspree.io/f/${FORMSPREE_FORM_ID}`} method="POST">
       <div>
-        <label for="email" class="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Email</label>
+        <label for="email" class="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+          Email
+        </label>
         <input
           type="email"
           id="email"
@@ -27,7 +31,9 @@ const FORMSPREE_FORM_ID = "xkodpnqr";
       </div>
 
       <div>
-        <label for="subject" class="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Subject</label>
+        <label for="subject" class="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+          Subject
+        </label>
         <input
           type="text"
           id="subject"
@@ -39,7 +45,9 @@ const FORMSPREE_FORM_ID = "xkodpnqr";
       </div>
 
       <div>
-        <label for="message" class="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">Message</label>
+        <label for="message" class="mb-1.5 block text-sm font-medium text-[var(--color-ink)]">
+          Message
+        </label>
         <textarea
           name="message"
           id="message"

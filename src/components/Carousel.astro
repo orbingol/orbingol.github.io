@@ -16,72 +16,70 @@ const { slides, class: className = "", autoplayMs = 6000 } = Astro.props;
 const id = `carousel-${Math.random().toString(36).slice(2, 9)}`;
 ---
 
-{
-  slides.length > 0 && (
-    <div
-      class:list={["project-carousel relative", className]}
-      data-carousel
-      data-autoplay-ms={String(autoplayMs)}
-      aria-roledescription="carousel"
-      aria-label="Project gallery"
-      tabindex="0"
-    >
-      <div class="overflow-hidden rounded-md ring-1 ring-[var(--color-ink)]/10 bg-[var(--color-panel)]">
-        {slides.map((slide, index) => (
-          <figure class:list={["carousel-slide m-0", index === 0 ? "block" : "hidden"]} data-carousel-slide aria-hidden={index === 0 ? "false" : "true"}>
-            <img
-              src={slide.src}
-              alt={slide.alt ?? slide.caption ?? ""}
-              class="aspect-[16/10] w-full object-contain bg-[var(--color-panel)]"
-              loading={index === 0 ? "eager" : "lazy"}
-              width="960"
-              height="600"
-            />
-          </figure>
-        ))}
-      </div>
-
-      {slides.length > 1 && (
-        <>
-          <div class="mt-3 flex items-center justify-between gap-3">
-            <button
-              type="button"
-              class="rounded-md border border-[var(--color-ink)]/15 px-3 py-1.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent)]"
-              data-carousel-prev
-              aria-controls={id}
-            >
-              Previous
-            </button>
-            <p id={id} class="min-h-[1.5rem] flex-1 text-center text-sm text-[var(--color-muted)]" data-carousel-caption aria-live="polite">
-              {slides[0]?.caption ?? ""}
-            </p>
-            <button
-              type="button"
-              class="rounded-md border border-[var(--color-ink)]/15 px-3 py-1.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent)]"
-              data-carousel-next
-              aria-controls={id}
-            >
-              Next
-            </button>
-          </div>
-          <div class="mt-3 flex justify-center gap-2" role="tablist" aria-label="Slides">
-            {slides.map((slide, index) => (
-              <button
-                type="button"
-                class:list={["h-2.5 w-2.5 rounded-full transition-colors", index === 0 ? "bg-[var(--color-accent)]" : "bg-[var(--color-ink)]/25"]}
-                data-carousel-dot
-                aria-label={`Show slide ${index + 1}${slide.caption ? `: ${slide.caption}` : ""}`}
-                aria-selected={index === 0 ? "true" : "false"}
-              />
-            ))}
-          </div>
-        </>
-      )}
-
-      {slides.length === 1 && slides[0]?.caption && <p class="mt-3 text-center text-sm text-[var(--color-muted)]">{slides[0].caption}</p>}
+{slides.length > 0 && (
+  <div
+    class:list={["project-carousel relative", className]}
+    data-carousel
+    data-autoplay-ms={String(autoplayMs)}
+    aria-roledescription="carousel"
+    aria-label="Project gallery"
+    tabindex="0"
+  >
+    <div class="overflow-hidden rounded-md ring-1 ring-[var(--color-ink)]/10 bg-[var(--color-panel)]">
+      {slides.map((slide, index) => (
+        <figure class:list={["carousel-slide m-0", index === 0 ? "block" : "hidden"]} data-carousel-slide aria-hidden={index === 0 ? "false" : "true"}>
+          <img
+            src={slide.src}
+            alt={slide.alt ?? slide.caption ?? ""}
+            class="aspect-[16/10] w-full object-contain bg-[var(--color-panel)]"
+            loading={index === 0 ? "eager" : "lazy"}
+            width="960"
+            height="600"
+          />
+        </figure>
+      ))}
     </div>
-  )
-}
+
+    {slides.length > 1 && (
+      <>
+        <div class="mt-3 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            class="rounded-md border border-[var(--color-ink)]/15 px-3 py-1.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent)]"
+            data-carousel-prev
+            aria-controls={id}
+          >
+            Previous
+          </button>
+          <p id={id} class="min-h-[1.5rem] flex-1 text-center text-sm text-[var(--color-muted)]" data-carousel-caption aria-live="polite">
+            {slides[0]?.caption ?? ""}
+          </p>
+          <button
+            type="button"
+            class="rounded-md border border-[var(--color-ink)]/15 px-3 py-1.5 text-sm font-medium text-[var(--color-ink)] transition-colors hover:bg-[var(--color-accent-soft)] hover:text-[var(--color-accent)]"
+            data-carousel-next
+            aria-controls={id}
+          >
+            Next
+          </button>
+        </div>
+        <div class="mt-3 flex justify-center gap-2" role="tablist" aria-label="Slides">
+          {slides.map((slide, index) => (
+            <button
+              type="button"
+              class:list={["h-2.5 w-2.5 rounded-full transition-colors", index === 0 ? "bg-[var(--color-accent)]" : "bg-[var(--color-ink)]/25"]}
+              data-carousel-dot
+              aria-label={`Show slide ${index + 1}${slide.caption ? `: ${slide.caption}` : ""}`}
+              aria-selected={index === 0 ? "true" : "false"}
+            />
+          ))}
+        </div>
+      </>
+    )}
+
+    {slides.length === 1 && slides[0]?.caption && <p class="mt-3 text-center text-sm text-[var(--color-muted)]">{slides[0].caption}</p>}
+  </div>
+)}
 
 <script>
   function initCarousels() {

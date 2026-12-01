@@ -16,8 +16,6 @@ const { title, summary, href, screenshot = "/placeholders/screenshot.svg" } = As
   <div class="overflow-hidden rounded-md border border-[var(--color-ink)]/10 bg-[var(--color-panel)]">
     <img src={screenshot} alt="" class="aspect-[16/10] w-full object-contain bg-[var(--color-panel)] opacity-90 transition-opacity group-hover:opacity-100" loading="lazy" />
   </div>
-  <h3 class="mt-3 text-2xl font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-accent)]">
-    {title}
-  </h3>
+  <h3 class="mt-3 text-2xl font-semibold text-[var(--color-ink)] group-hover:text-[var(--color-accent)]">{title}</h3>
   <p class="mt-1 text-lg text-[var(--color-muted)]">{summary}</p>
 </a>

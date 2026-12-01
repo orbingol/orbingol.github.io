@@ -82,72 +82,64 @@ const jsonLd = {
   breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects", href: "/projects" }, { label: project.data.title }]}
 >
   <article class="mx-auto w-full max-w-3xl">
-    <h1 class="text-5xl font-semibold tracking-tight text-[var(--color-ink)] sm:text-6xl">
-      {project.data.title}
-    </h1>
+    <h1 class="text-5xl font-semibold tracking-tight text-[var(--color-ink)] sm:text-6xl">{project.data.title}</h1>
     {Object.keys(links).length > 0 && <ProjectLinks links={links} class="mt-4" />}
     <p class="mt-4 text-lg text-[var(--color-muted)]">{project.data.summary}</p>
 
-    {
-      gallery.length > 0 ? (
-        <div class="mt-8">
-          <Carousel slides={gallery} />
-        </div>
-      ) : (
-        project.data.screenshot && (
-          <img
-            src={project.data.screenshot}
-            alt=""
-            class="mt-8 aspect-[16/10] w-full rounded-md object-contain bg-[var(--color-panel)] ring-1 ring-[var(--color-ink)]/10"
-            loading="lazy"
-          />
-        )
+    {gallery.length > 0 ? (
+      <div class="mt-8">
+        <Carousel slides={gallery} />
+      </div>
+    ) : (
+      project.data.screenshot && (
+        <img
+          src={project.data.screenshot}
+          alt=""
+          class="mt-8 aspect-[16/10] w-full rounded-md object-contain bg-[var(--color-panel)] ring-1 ring-[var(--color-ink)]/10"
+          loading="lazy"
+        />
       )
-    }
+    )}
 
-    <div
-      class="prose-site mt-8 space-y-4 text-lg leading-relaxed text-[var(--color-ink)]/90 [&_h2]:mt-8 [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:text-[var(--color-ink)] [&_li]:mt-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-[var(--color-ink)]/5 [&_pre]:p-4 [&_pre]:text-sm [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5"
-    >
+    <div class="prose-site mt-8 space-y-4 text-lg leading-relaxed text-[var(--color-ink)]/90 [&_h2]:mt-8 [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:text-[var(--color-ink)] [&_li]:mt-1 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-[var(--color-ink)]/5 [&_pre]:p-4 [&_pre]:text-sm [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
       <Content />
     </div>
 
-    {
-      videos.length > 0 && (
-        <section class="mt-12 space-y-12" aria-label="Videos">
-          {videos.map((video) => (
-            <figure class="space-y-5">
-              <div>
-                <h2 class="text-2xl font-semibold tracking-tight text-[var(--color-ink)] sm:text-3xl">{video.title}</h2>
-                {video.dateLabel && (
-                  <p class="mt-1 text-sm font-medium tracking-wide text-[var(--color-muted)]">
-                    <time datetime={video.date}>{video.dateLabel}</time>
-                  </p>
-                )}
-              </div>
-              <div class="aspect-video overflow-hidden rounded-md ring-1 ring-[var(--color-ink)]/10">
-                <iframe
-                  src={video.embed}
-                  title={video.title}
-                  class="h-full w-full"
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerpolicy="strict-origin-when-cross-origin"
-                  allowfullscreen
-                />
-              </div>
-              {video.sections.length > 0 ? (
-                <div class="space-y-4">
-                  {video.sections.map((section) => (
-                    <ProjectVideoSection title={section.title} html={section.html} collapsed={section.collapsed} />
-                  ))}
-                </div>
-              ) : (
-                video.description && <figcaption class="text-base leading-relaxed text-[var(--color-muted)]">{video.description}</figcaption>
+    {videos.length > 0 && (
+      <section class="mt-12 space-y-12" aria-label="Videos">
+        {videos.map((video) => (
+          <figure class="space-y-5">
+            <div>
+              <h2 class="text-2xl font-semibold tracking-tight text-[var(--color-ink)] sm:text-3xl">{video.title}</h2>
+              {video.dateLabel && (
+                <p class="mt-1 text-sm font-medium tracking-wide text-[var(--color-muted)]">
+                  <time datetime={video.date}>{video.dateLabel}</time>
+                </p>
               )}
-            </figure>
-          ))}
-        </section>
-      )
-    }
+            </div>
+            <div class="aspect-video overflow-hidden rounded-md ring-1 ring-[var(--color-ink)]/10">
+              <iframe
+                src={video.embed}
+                title={video.title}
+                class="h-full w-full"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              />
+            </div>
+            {video.sections.length > 0 ? (
+              <div class="space-y-4">
+                {video.sections.map((section) => (
+                  <ProjectVideoSection title={section.title} html={section.html} collapsed={section.collapsed} />
+                ))}
+              </div>
+            ) : (
+              video.description && <figcaption class="text-base leading-relaxed text-[var(--color-muted)]">{video.description}</figcaption>
+            )}
+          </figure>
+        ))}
+      </section>
+    )}
   </article>
 </Layout>

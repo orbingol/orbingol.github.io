@@ -48,7 +48,10 @@ const linkActive = "font-semibold text-[var(--color-accent)]";
     </div>
 
     <div id="primary-nav-panel" class="hidden w-full flex-col gap-1 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:justify-end md:gap-4" data-nav-panel>
-      <a href="/" class:list={[linkBase, isHome ? linkActive : linkIdle]} aria-current={isHome ? "page" : undefined}> Home </a>
+      <a href="/" class:list={[linkBase, isHome ? linkActive : linkIdle]} aria-current={isHome ? "page" : undefined}>
+        {" "}
+        Home{" "}
+      </a>
 
       <div class="relative z-50" data-projects-menu>
         <button
@@ -60,7 +63,9 @@ const linkActive = "font-semibold text-[var(--color-accent)]";
           data-projects-toggle
         >
           Projects
-          <span aria-hidden="true" class="text-xs opacity-70">▾</span>
+          <span aria-hidden="true" class="text-xs opacity-70">
+            ▾
+          </span>
         </button>
         <div
           id="projects-menu"
@@ -68,26 +73,33 @@ const linkActive = "font-semibold text-[var(--color-accent)]";
           data-projects-panel
           hidden
         >
-          <a href="/projects" class="block px-3 py-2 text-base text-[var(--color-ink)] hover:bg-[var(--color-accent-soft)]"> All projects </a>
-          {
-            projects.map((project) => (
-              <a
-                href={`/projects/${project.id}`}
-                class:list={[
-                  "block px-3 py-2 text-base hover:bg-[var(--color-accent-soft)]",
-                  pathname === `/projects/${project.id}` ? "font-semibold text-[var(--color-accent)]" : "text-[var(--color-ink)]",
-                ]}
-              >
-                {project.data.title}
-              </a>
-            ))
-          }
+          <a href="/projects" class="block px-3 py-2 text-base text-[var(--color-ink)] hover:bg-[var(--color-accent-soft)]">
+            {" "}
+            All projects{" "}
+          </a>
+          {projects.map((project) => (
+            <a
+              href={`/projects/${project.id}`}
+              class:list={[
+                "block px-3 py-2 text-base hover:bg-[var(--color-accent-soft)]",
+                pathname === `/projects/${project.id}` ? "font-semibold text-[var(--color-accent)]" : "text-[var(--color-ink)]",
+              ]}
+            >
+              {project.data.title}
+            </a>
+          ))}
         </div>
       </div>
 
-      <a href="/cv" class:list={[linkBase, isCv ? linkActive : linkIdle]} aria-current={isCv ? "page" : undefined}> CV </a>
+      <a href="/cv" class:list={[linkBase, isCv ? linkActive : linkIdle]} aria-current={isCv ? "page" : undefined}>
+        {" "}
+        CV{" "}
+      </a>
 
-      <a href="/contact" class:list={[linkBase, isContact ? linkActive : linkIdle]} aria-current={isContact ? "page" : undefined}> Contact </a>
+      <a href="/contact" class:list={[linkBase, isContact ? linkActive : linkIdle]} aria-current={isContact ? "page" : undefined}>
+        {" "}
+        Contact{" "}
+      </a>
     </div>
   </nav>
 </header>
