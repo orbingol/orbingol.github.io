@@ -86,7 +86,9 @@ const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     <title>{pageTitle}</title>
 
-    {jsonLdBlocks.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
+    {jsonLdBlocks.map((block) => (
+      <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    ))}
 
     {/* Google Analytics 4 — keep in sync with site privacy policy (IP anonymized by default in GA4) */}
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-BTV3820TE0"></script>
