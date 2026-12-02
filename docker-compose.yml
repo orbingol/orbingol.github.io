@@ -70,6 +70,23 @@ services:
       - ASTRO_TELEMETRY_DISABLED=1
     command: sh -c "npm ci && npm run build"
 
+  # CI-equivalent pre-commit. uv and git stay in the image.
+  lint:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: lint
+    volumes:
+      - .:/app
+      - lint_precommit:/root/.cache/pre-commit
+      - lint_uv:/root/.cache/uv
+    command:
+      - sh
+      - -c
+      - |
+        git config --global --add safe.directory /app
+        uvx pre-commit run --all-files
+
   # Regenerates public/favicon-{16,32}.png, favicon.ico, apple-touch-icon.png from public/favicon.svg
   favicons:
     build:
@@ -89,3 +106,5 @@ networks:
 volumes:
   web_node_modules:
   build_node_modules:
+  lint_precommit:
+  lint_uv:
