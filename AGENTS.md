@@ -48,3 +48,4 @@ Copy an existing file under `src/content/projects/`. Schema: [`src/content.confi
 - `web-build-site` — production build into `./dist`
 - `web-generate-favicons` — rasterize `public/favicon.svg` and `public/og-default.svg`
 - `web-run-linter` — pre-commit and Prettier in containers
+- `bump-tool-versions` — GitHub Actions SHAs, pre-commit revisions, Compose image tags
