@@ -1,0 +1,50 @@
+# Agent instructions
+
+Astro + Tailwind. Images use Node.js 24 LTS. Astro telemetry is off (`ASTRO_TELEMETRY_DISABLED=1`).
+
+Run dev, build, lint, format, and favicon commands with [`scripts/container.sh`](scripts/container.sh).
+Leave Node, npm, uv, pre-commit, and Python uninstalled on the host.
+The host tools are Docker Compose or Apple `container` with [opossum](https://suruseas.github.io/opossum/).
+
+`WEB_COMPOSE_RUNTIME=docker` or `WEB_COMPOSE_RUNTIME=opossum` selects the runtime. When unset, the script uses `docker compose` if it runs, otherwise opossum.
+
+Open the site at `http://localhost:${WEB_PROXY_PORT:-8080}` (Caddy `proxy`). `COMPOSE_PROFILES=access` publishes Astro on port 4321 under Docker only.
+opossum does not share `network_mode: service:web`, so skip that profile there.
+
+Docker Compose quick start: [README.dev.md](README.dev.md).
+
+## Where to edit
+
+- `src/pages/` — routes (`/`, `/cv`, `/contact`, `/projects`, …)
+- `src/components/` — nav, footer, cards
+- `src/layouts/Layout.astro` — shared shell, SEO head, GA, fonts
+- `src/lib/site.ts` — site name, default OG, `sameAs`, title helpers
+- `src/lib/project-categories.ts` — category id to label
+- `src/content/projects/*.md` — project pages
+- `src/styles/global.css` — design tokens / global CSS
+- `public/` — static files, OG image, favicons
+- `CNAME` — custom domain, copied into `dist/` on build
+
+## Project pages
+
+Copy an existing file under `src/content/projects/`. Schema: [`src/content.config.ts`](src/content.config.ts).
+
+- `enabled: false` keeps a draft out of nav, listings, routes, and the sitemap.
+- `category` is a numeric id from `src/lib/project-categories.ts`.
+- Quote year-only video dates (`"2023"`).
+- Leave the `miscellaneous` project at `order: 999`.
+
+## After a change
+
+- Code: `scripts/container.sh run --rm lint`
+- Formatting: `scripts/container.sh run --rm web npm run format`
+- UI: open the proxy URL above
+- Leave `dist/` untracked
+- Publishing is GitHub Actions on push to `master` ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml))
+
+## Skills
+
+- `web-start-dev-server` — start, logs, stop, rebuild after lockfile changes
+- `web-build-site` — production build into `./dist`
+- `web-generate-favicons` — rasterize `public/favicon.svg` and `public/og-default.svg`
+- `web-run-linter` — pre-commit and Prettier in containers
