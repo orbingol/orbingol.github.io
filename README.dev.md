@@ -13,17 +13,17 @@ Astro + Tailwind. **Use Docker** — no host Node required. Images use **Node.js
 docker compose up proxy
 ```
 
-(`proxy` depends on `web`, so both start.) After Astro is reachable, the `proxy` logs print `Dev server: http://localhost:8080` (override with `ORB_WEB_PORT=…`).
+(`proxy` depends on `web`, so both start.) After Astro is reachable, the `proxy` logs print `Dev server: http://localhost:8080` (override with `WEB_PROXY_PORT=…`).
 
 Topology: `web` joins a private `backend` bridge with **no published ports**. Caddy (`proxy`) is the only
-host ingress (`${ORB_WEB_PORT:-8080}→80`) and reverse-proxies to `web:4321` (including Vite HMR WebSockets).
+host ingress (`${WEB_PROXY_PORT:-8080}→80`) and reverse-proxies to `web:4321` (including Vite HMR WebSockets).
 See [`docker/Caddyfile`](docker/Caddyfile).
 
 Optional direct Astro access:
 
 ```bash
 COMPOSE_PROFILES=access docker compose up proxy
-# → also http://localhost:4321 (override with ORB_FE_PORT=…)
+# → also http://localhost:4321 (override with WEB_ASTRO_PORT=…)
 ```
 
 The repo is bind-mounted into `web`, so edits hot-reload. Stop with `Ctrl+C`.
@@ -87,7 +87,7 @@ Hard-refresh (or clear site data) after regenerating — browsers cache favicons
 
 | Target     | Role                                                    |
 | ---------- | ------------------------------------------------------- |
-| `proxy`    | Caddy edge; publishes `localhost:${ORB_WEB_PORT:-8080}` |
+| `proxy`    | Caddy edge; publishes `localhost:${WEB_PROXY_PORT:-8080}` |
 | `web`      | `astro dev` on `backend` network (no host ports)        |
 | `build`    | `astro build` → `/app/dist`                             |
 | `export`   | Scratch stage used by CI to copy only `dist`            |

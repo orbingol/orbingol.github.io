@@ -2,7 +2,7 @@
 # Start Caddy, print the host URL once the site answers, then wait.
 set -eu
 
-PORT="${ORB_WEB_PORT:-8080}"
+PORT="${WEB_PROXY_PORT:-8080}"
 
 caddy run --config /etc/caddy/Caddyfile --adapter caddyfile &
 pid=$!

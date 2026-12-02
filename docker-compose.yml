@@ -28,25 +28,25 @@ services:
     networks:
       - backend
 
-  # COMPOSE_PROFILES=access — publish Astro on ORB_FE_PORT (default 4321)
+  # COMPOSE_PROFILES=access — publish Astro on WEB_ASTRO_PORT (default 4321)
   web-access:
     profiles: [access]
     image: busybox:1.37
     network_mode: service:web
     ports:
-      - "${ORB_FE_PORT:-4321}:4321"
+      - "${WEB_ASTRO_PORT:-4321}:4321"
     command: ["sleep", "infinity"]
     depends_on:
       - web
 
-  # Only published port: browser → localhost:${ORB_WEB_PORT:-8080} → Caddy → web:4321
+  # Only published port: browser → localhost:${WEB_PROXY_PORT:-8080} → Caddy → web:4321
   proxy:
     image: caddy:2-alpine
     init: true
     ports:
-      - "${ORB_WEB_PORT:-8080}:80"
+      - "${WEB_PROXY_PORT:-8080}:80"
     environment:
-      ORB_WEB_PORT: ${ORB_WEB_PORT:-8080}
+      WEB_PROXY_PORT: ${WEB_PROXY_PORT:-8080}
     volumes:
       - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./docker/proxy-entrypoint.sh:/proxy-entrypoint.sh:ro
