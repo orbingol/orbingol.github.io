@@ -35,7 +35,7 @@ opossum does not share `network_mode: service:web`, so skip that profile there.
 
 Docker Compose quick start: [README.dev.md](README.dev.md).
 
-## Where to edit
+## Surfaces
 
 - `src/pages/` — routes (`/`, `/cv`, `/contact`, `/projects`, …)
 - `src/components/` — nav, footer, cards
@@ -47,7 +47,7 @@ Docker Compose quick start: [README.dev.md](README.dev.md).
 - `public/` — static files, OG image, favicons
 - `CNAME` — custom domain, copied into `dist/` on build
 
-## Project pages
+## Content
 
 Copy an existing file under `src/content/projects/`. Schema: [`src/content.config.ts`](src/content.config.ts).
 
@@ -56,7 +56,7 @@ Copy an existing file under `src/content/projects/`. Schema: [`src/content.confi
 - Quote year-only video dates (`"2023"`).
 - Leave the `miscellaneous` project at `order: 999`.
 
-## After a change
+## Verification
 
 - Code: `scripts/container.sh run --rm lint`
 - Formatting: `scripts/container.sh run --rm web npm run format`
