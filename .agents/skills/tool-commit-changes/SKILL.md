@@ -1,5 +1,5 @@
 ---
-name: commit-changes
+name: tool-commit-changes
 description: >-
   Creates git commits for the current work, split by intent and ordered so each commit stands alone.
   Use when the user asks to commit, to create commits, or to commit the latest changes.

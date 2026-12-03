@@ -1,5 +1,5 @@
 ---
-name: bump-tool-versions
+name: tool-bump-versions
 description: >-
   Bumps pinned versions in GitHub Actions workflows, .pre-commit-config.yaml, and docker-compose.yml.
   Use when updating action SHAs, pre-commit hook revisions, Compose image tags, or those dependency pins.

@@ -3,7 +3,7 @@ name: app-bump-versions
 description: >-
   Bumps npm dependencies in package.json and package-lock.json, including Astro, Tailwind, sitemap, marked, and Prettier.
   Use when updating Node packages, Astro, or other dependencies in package.json.
-  GitHub Actions, pre-commit hook revisions, and Compose image tags belong to bump-tool-versions.
+  GitHub Actions, pre-commit hook revisions, and Compose image tags belong to tool-bump-versions.
 ---
 
 # Bump Node packages
