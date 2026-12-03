@@ -3,6 +3,16 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "CNAME"
+      - "package.json"
+      - "package-lock.json"
+      - "astro.config.mjs"
+      - "tsconfig.json"
+      - "docker/Dockerfile"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
