@@ -2,7 +2,7 @@
 
 ## Context
 
-This repository builds a static website. Edit the source here and preview through the container proxy. GitHub Actions publishes the site from `master`.
+This repository builds a static website. Edit the source here and preview through the container proxy. GitHub Actions publishes the site from the default branch.
 
 ## Guardrails
 
@@ -62,7 +62,7 @@ Copy an existing file under `src/content/projects/`. Schema: [`src/content.confi
 - Formatting: `scripts/container.sh run --rm web npm run format`
 - UI: open the proxy URL above
 - Leave `dist/` untracked
-- Publishing is GitHub Actions on push to `master` ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml))
+- Publishing is GitHub Actions on push to the default branch ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml))
 
 ## Skills
 
