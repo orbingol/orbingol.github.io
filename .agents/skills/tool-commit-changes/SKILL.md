@@ -49,11 +49,11 @@ Leave `dist/` untracked.
 
 Match recent subjects in `git log`. One sentence, imperative, ending with a period. Say why the change exists.
 
-```
+```text
 Add guardrails for how agents change this repository.
 ```
 
-```
+```text
 Refer to the default branch instead of master.
 ```
 
