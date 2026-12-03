@@ -4,6 +4,18 @@
 
 This repository builds a static website. Edit the source here and preview through the container proxy. GitHub Actions publishes the site from `master`.
 
+## Guardrails
+
+- Do not assume. Ask when a choice is open. If these instructions conflict with the user prompt, say so and offer options.
+- Do not commit unless the user asks. Do not open a pull request on `origin` unless the user asks.
+  When asked, open a draft and leave the merge to the user. Never merge a pull request.
+- Always use a branch. Do not push to the default branch.
+  If the checkout is the default branch, ask whether the agent should create the branch or the user will.
+  Verify that the branch exists.
+- Do not install software on the host. Use a sandbox or a container. Prefer a container.
+- When something fails, report it and suggest how to fix it.
+- Keep the final report brief, and include the important details.
+
 ## Stack
 
 Astro + Tailwind. Images use Node.js 24 LTS. Astro telemetry is off (`ASTRO_TELEMETRY_DISABLED=1`).
