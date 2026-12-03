@@ -1,5 +1,5 @@
 ---
-name: web-bump-versions
+name: app-bump-versions
 description: >-
   Bumps npm dependencies in package.json and package-lock.json, including Astro, Tailwind, sitemap, marked, and Prettier.
   Use when updating Node packages, Astro, or other dependencies in package.json.

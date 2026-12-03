@@ -3,7 +3,7 @@ name: bump-tool-versions
 description: >-
   Bumps pinned versions in GitHub Actions workflows, .pre-commit-config.yaml, and docker-compose.yml.
   Use when updating action SHAs, pre-commit hook revisions, Compose image tags, or those dependency pins.
-  npm package bumps belong to web-bump-versions.
+  npm package bumps belong to app-bump-versions.
 ---
 
 # Bump tool versions
@@ -35,7 +35,7 @@ Update hook `rev` values inside the lint container:
 scripts/container.sh run --rm lint uvx pre-commit autoupdate
 ```
 
-Leave `additional_dependencies` (`prettier`, `prettier-plugin-astro`) for `web-bump-versions`, which owns `package.json`.
+Leave `additional_dependencies` (`prettier`, `prettier-plugin-astro`) for `app-bump-versions`, which owns `package.json`.
 If this run already changed those versions, copy the exact versions into `.pre-commit-config.yaml` with no caret.
 
 ## Compose images

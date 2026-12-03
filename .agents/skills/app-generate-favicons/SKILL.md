@@ -1,5 +1,5 @@
 ---
-name: web-generate-favicons
+name: app-generate-favicons
 description: >-
   Regenerates PNG and ICO favicons from the SVG sources inside the favicons container.
   Use after editing public/favicon.svg or public/og-default.svg, or when asked to regenerate favicons.

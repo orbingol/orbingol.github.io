@@ -66,10 +66,10 @@ Copy an existing file under `src/content/projects/`. Schema: [`src/content.confi
 
 ## Skills
 
-- `web-start-dev-server` — start, logs, stop, rebuild after lockfile changes
-- `web-build-site` — production build into `./dist`
-- `web-generate-favicons` — rasterize `public/favicon.svg` and `public/og-default.svg`
-- `web-run-linter` — pre-commit and Prettier in containers
-- `web-bump-versions` — npm packages in `package.json` and the lockfile
+- `app-start-dev-server` — start, logs, stop, rebuild after lockfile changes
+- `app-build-site` — production build into `./dist`
+- `app-generate-favicons` — rasterize `public/favicon.svg` and `public/og-default.svg`
+- `app-run-linter` — pre-commit and Prettier in containers
+- `app-bump-versions` — npm packages in `package.json` and the lockfile
 - `bump-tool-versions` — GitHub Actions SHAs, pre-commit revisions, Compose image tags
 - `commit-changes` — split work into ordered commits on a branch

@@ -1,5 +1,5 @@
 ---
-name: web-build-site
+name: app-build-site
 description: >-
   Builds the production static site into ./dist with the container toolchain.
   Use when the user asks for a production build, a local dist directory, or a CI-equivalent export.

@@ -1,5 +1,5 @@
 ---
-name: web-start-dev-server
+name: app-start-dev-server
 description: >-
   Starts, stops, and rebuilds the Astro dev server with scripts/container.sh (Docker Compose or opossum).
   Use when starting the site, stopping it, reading dev-server logs, or rebuilding after package.json or lockfile changes.

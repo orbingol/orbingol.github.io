@@ -1,5 +1,5 @@
 ---
-name: web-run-linter
+name: app-run-linter
 description: Runs pre-commit and Prettier inside containers. Use when linting, formatting, checking format, or preparing a commit.
 ---
 
