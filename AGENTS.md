@@ -1,12 +1,22 @@
 # Agent instructions
 
+## Context
+
+This repository builds a static website. Edit the source here and preview through the container proxy. GitHub Actions publishes the site from `master`.
+
+## Stack
+
 Astro + Tailwind. Images use Node.js 24 LTS. Astro telemetry is off (`ASTRO_TELEMETRY_DISABLED=1`).
+
+## Execution
 
 Run dev, build, lint, format, and favicon commands with [`scripts/container.sh`](scripts/container.sh).
 Leave Node, npm, uv, pre-commit, and Python uninstalled on the host.
 The host tools are Docker Compose or Apple `container` with [opossum](https://suruseas.github.io/opossum/).
 
 `WEB_COMPOSE_RUNTIME=docker` or `WEB_COMPOSE_RUNTIME=opossum` selects the runtime. When unset, the script uses `docker compose` if it runs, otherwise opossum.
+
+## Preview
 
 Open the site at `http://localhost:${WEB_PROXY_PORT:-8080}` (Caddy `proxy`). `COMPOSE_PROFILES=access` publishes Astro on port 4321 under Docker only.
 opossum does not share `network_mode: service:web`, so skip that profile there.
