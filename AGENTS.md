@@ -73,3 +73,4 @@ Copy an existing file under `src/content/projects/`. Schema: [`src/content.confi
 - `app-bump-versions` — npm packages in `package.json` and the lockfile
 - `tool-bump-versions` — GitHub Actions SHAs, pre-commit revisions, Compose image tags
 - `tool-commit-changes` — split work into ordered commits on a branch
+- `tool-dependency-check` — host git, GitHub CLI, and a container runtime
