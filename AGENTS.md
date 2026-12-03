@@ -72,3 +72,4 @@ Copy an existing file under `src/content/projects/`. Schema: [`src/content.confi
 - `web-run-linter` — pre-commit and Prettier in containers
 - `web-bump-versions` — npm packages in `package.json` and the lockfile
 - `bump-tool-versions` — GitHub Actions SHAs, pre-commit revisions, Compose image tags
+- `commit-changes` — split work into ordered commits on a branch
