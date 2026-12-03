@@ -20,6 +20,15 @@ RUN npm run build
 FROM scratch AS export
 COPY --from=build /app/dist /
 
+# Local/agent pre-commit. CI still runs uvx on the runner.
+FROM node:24-bookworm AS lint
+RUN apt-get update -qq \
+    && apt-get install -y -qq --no-install-recommends ca-certificates curl git \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/usr/local/bin sh
+WORKDIR /app
+CMD ["uvx", "pre-commit", "run", "--all-files"]
+
 # Favicon rasterizer: docker compose run --rm favicons
 FROM node:24-bookworm AS favicons
 RUN apt-get update -qq \
