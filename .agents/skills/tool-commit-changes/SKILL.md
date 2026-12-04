@@ -43,7 +43,7 @@ The last commit must match the saved final file (`diff -q`).
 Do not use `git add -i`, `git rebase -i`, or other interactive git commands.
 
 Leave secrets out (`.env`, credentials, keys). Warn the user if they asked to commit those files.
-Leave `dist/` untracked.
+Leave `dist/` untracked. A formatting-only pass from pre-commit (newlines, trailing whitespace, CRLF, tabs, markdownlint, Prettier) is its own commit.
 
 ## Message
 
