@@ -77,22 +77,29 @@ cmd_up() {
       *) args+=("$arg") ;;
     esac
   done
+  # macOS /bin/bash is 3.2. With set -u, "${array[@]}" is unbound when the array is empty.
+  local -a prefix=()
   case "$RUNTIME" in
     docker)
       if ((foreground)); then
-        docker compose up "${args[@]}"
+        prefix=(docker compose up)
       else
-        docker compose up -d "${args[@]}"
+        prefix=(docker compose up -d)
       fi
       ;;
     opossum)
       if ((foreground)); then
-        opossum up --foreground "${args[@]}"
+        prefix=(opossum up --foreground)
       else
-        opossum up "${args[@]}"
+        prefix=(opossum up)
       fi
       ;;
   esac
+  if ((${#args[@]})); then
+    "${prefix[@]}" "${args[@]}"
+  else
+    "${prefix[@]}"
+  fi
 }
 
 cmd_pass() {
