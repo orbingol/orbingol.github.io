@@ -23,16 +23,21 @@ Astro + Tailwind. Images use Node.js 24 LTS. Astro telemetry is off (`ASTRO_TELE
 
 ## Execution
 
-Run dev, build, lint, format, and favicon commands with [`scripts/container.sh`](scripts/container.sh).
+Agents run dev, build, lint, format, and favicon commands with [`scripts/container.sh`](scripts/container.sh).
+People working from source use `uv run poe` after `uv sync`. Tasks are in [`.poe_tasks.toml`](.poe_tasks.toml).
 Leave Node, npm, and pre-commit uninstalled on the host.
 uv is a host tool for Python project commands. If `uv` is missing, ask the user to install it from [the uv docs](https://docs.astral.sh/uv/). Do not install it.
 The other host tools are Docker Compose or Apple `container` with [opossum](https://suruseas.github.io/opossum/).
+
+`uv run poe up` starts the proxy (`--build`, `--foreground`, `--access`).
+`uv run poe logs` shows logs (`--follow`, optional service). `uv run poe down` stops the stack (`--volumes`).
+`uv run poe lint`, `uv run poe format`, `uv run poe favicons`, and `uv run poe site` match the container one-offs.
 
 `WEB_COMPOSE_RUNTIME=docker` or `WEB_COMPOSE_RUNTIME=opossum` selects the runtime. When unset, the script uses `docker compose` if it runs, otherwise opossum.
 
 ## Preview
 
-Open the site at `http://localhost:${WEB_PROXY_PORT:-8080}` (Caddy `proxy`). `COMPOSE_PROFILES=access` publishes Astro on port 4321 under Docker only.
+Open the site at `http://localhost:${WEB_PROXY_PORT:-8080}` (Caddy `proxy`). `COMPOSE_PROFILES=access` (`uv run poe up --access`) publishes Astro on port 4321 under Docker only.
 opossum does not share `network_mode: service:web`, so skip that profile there.
 
 Docker Compose quick start: [README.dev.md](README.dev.md).

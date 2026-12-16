@@ -14,8 +14,7 @@ dist/
 npm-debug.log*
 .env
 
-# Python project files
+# Python
 .venv/
 .python-version
-pyproject.toml
-uv.lock
+.poe/
