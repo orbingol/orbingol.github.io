@@ -1,16 +1,17 @@
 ---
 name: app-build-site
 description: >-
-  Builds the production static site into ./dist with the container toolchain.
+  Builds the production static site into ./dist with uv run poe site.
   Use when the user asks for a production build, a local dist directory, or a CI-equivalent export.
 ---
 
 # Production build
 
-From the repository root:
+From the repository root. If `.venv` is missing, run `uv python pin 3.14` and `uv sync` first.
+Leave `.python-version` untracked.
 
 ```bash
-scripts/container.sh run --rm build
+uv run poe site
 ```
 
 Output is `./dist`. It is gitignored. Leave it untracked.
@@ -23,4 +24,4 @@ With `WEB_COMPOSE_RUNTIME=docker`, the CI export (scratch image, `dist` only) is
 docker build -f docker/Dockerfile --target export --output type=local,dest=dist .
 ```
 
-opossum has no matching `docker build --output` export. Use `scripts/container.sh run --rm build` there.
+opossum has no matching `docker build --output` export. Use `uv run poe site` there.

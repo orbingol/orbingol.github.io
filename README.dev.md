@@ -8,14 +8,19 @@ Leave Node and pre-commit off the host. They run in the images.
 
 Install [Docker](https://docs.docker.com/get-docker/). On a Mac, Apple `container` with [opossum](https://suruseas.github.io/opossum/) is an alternative.
 
-Use [uv](https://docs.astral.sh/uv/) from the repo root.
+Use [uv](https://docs.astral.sh/uv/) from the repo root. If `.venv` is missing, pin Python 3.14 and sync.
+`.python-version` stays gitignored.
+
+```bash
+uv python pin 3.14
+uv sync
+```
 
 ## Run
 
 [Poe the Poet](https://poethepoet.natn.io/) defines the tasks in [`.poe_tasks.toml`](.poe_tasks.toml). Run them with `uv run poe`.
 
 ```bash
-uv sync
 uv run poe up
 uv run poe logs --follow
 uv run poe down

@@ -8,10 +8,11 @@ description: >-
 
 # Check host dependencies
 
-From the repository root. Do not install anything. Report each tool as present or missing, and give an install suggestion only for what is missing.
+From the repository root. Do not install missing host tools. Report each tool as present or missing, and give an install suggestion only for what is missing.
 
-Node, npm, and pre-commit stay off the host. The skills run those inside containers. Do not suggest installing them.
-uv is a host tool. It provides the Python environment for project commands.
+Node, npm, and pre-commit stay off the host. The site tasks run those inside containers. Do not suggest installing them.
+uv is a host tool. If `.venv` is missing, create it with Python 3.14 (`uv python pin 3.14`, then `uv sync`).
+`.python-version` is gitignored. Do not commit it. Do not suggest installing a system Python.
 
 ## Check
 
@@ -32,7 +33,8 @@ A missing `command -v` or a failing `docker compose version` means that tool is 
 
 - `git` — `tool-commit-changes`. Install from [git-scm.com/downloads](https://git-scm.com/downloads). On macOS, Xcode Command Line Tools (`xcode-select --install`).
 - `gh` — `tool-bump-versions` and `tool-create-pull-request`. Install from [cli.github.com](https://cli.github.com/). On macOS, `brew install gh`, then `gh auth login`.
-- `uv` — `uv sync` and `uv run poe`. Install from [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/). On macOS, `brew install uv`.
+- `uv` — `uv run poe`. If `.venv` is missing, `uv python pin 3.14` and `uv sync`.
+  Install uv from [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/). On macOS, `brew install uv`.
 - `docker compose` or `opossum` — the `app-*` skills and `tool-bump-versions`. One of the two is enough.
   Docker: [docs.docker.com/get-docker](https://docs.docker.com/get-docker/). opossum: [suruseas.github.io/opossum](https://suruseas.github.io/opossum/).
 
