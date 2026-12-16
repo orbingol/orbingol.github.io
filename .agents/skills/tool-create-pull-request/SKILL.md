@@ -42,7 +42,7 @@ Warn and stop if the branch has no commits ahead of the default branch.
 
 Run pre-commit before opening a pull request, and before pushing commits onto one that already exists. It must pass. Do not open or push if it does not.
 
-From the repository root. Leave Node, npm, uv, pre-commit, and Python off the host.
+From the repository root. Leave Node, npm, and pre-commit off the host.
 
 ```bash
 scripts/container.sh run --rm lint

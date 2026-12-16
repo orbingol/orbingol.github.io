@@ -1,6 +1,6 @@
 # Local development
 
-Astro + Tailwind. **Use Docker Compose** — no host Node, uv, or pre-commit. Images use **Node.js 24 LTS**; Astro telemetry is off (`ASTRO_TELEMETRY_DISABLED=1`).
+Astro + Tailwind. **Use Docker Compose** for the site. Leave Node and pre-commit off the host. [uv](https://docs.astral.sh/uv/) is a host tool for Python project commands. Images use **Node.js 24 LTS**; Astro telemetry is off (`ASTRO_TELEMETRY_DISABLED=1`).
 
 ## Start the dev server
 

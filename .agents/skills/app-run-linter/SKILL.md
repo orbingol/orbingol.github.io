@@ -5,7 +5,7 @@ description: Runs pre-commit and Prettier inside containers. Use when linting, f
 
 # Lint and format
 
-From the repository root. Leave `uv`, `uvx`, `pre-commit`, and `npm` off the host.
+From the repository root. Run pre-commit and npm inside the containers below.
 
 ## Pre-commit
 
