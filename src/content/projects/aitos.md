@@ -16,7 +16,7 @@ It roughly mimics Applicant Tracking System (ATS) checks so job seekers can see 
 
 ## How It Started
 
-AiToS started as a quick shell script to help a friend optimize his resume for job applications. Once it was
+AiToS started as a quick shell script to help some of my friends optimize their resume for job applications. Once it was
 clearly useful, I turned it into a small web app as a side project, dabbling in Node.js along the way despite
 not having used it much before.
 
@@ -32,3 +32,4 @@ not having used it much before.
 ## References
 
 - GitHub: [https://github.com/orbingol/aitos](https://github.com/orbingol/aitos)
+- Documentation: [https://onurraufbingol.com/aitos/docs/](https://onurraufbingol.com/aitos/docs/)
