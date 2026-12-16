@@ -37,5 +37,6 @@ When `prettier` or `prettier-plugin-astro` changes, set the same exact versions 
 
 ## After
 
-Report each package as old version to new version. A lockfile change needs `scripts/container.sh up --build proxy`
-before the next dev session. Do not start the server unless asked.
+Report each package as old version to new version. A lockfile change needs `uv run poe up --build` before the next dev session.
+If `.venv` is missing, run `uv python pin 3.14` and `uv sync` first. Leave `.python-version` untracked.
+Do not start the server unless asked.

@@ -7,10 +7,11 @@ description: >-
 
 # Favicons
 
-After editing `public/favicon.svg` or `public/og-default.svg`, from the repository root:
+After editing `public/favicon.svg` or `public/og-default.svg`, from the repository root.
+If `.venv` is missing, run `uv python pin 3.14` and `uv sync` first. Leave `.python-version` untracked.
 
 ```bash
-scripts/container.sh run --rm favicons
+uv run poe favicons
 ```
 
 Writes `public/favicon-16.png`, `public/favicon-32.png`, `public/favicon.ico`, `public/apple-touch-icon.png`,

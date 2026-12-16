@@ -42,10 +42,11 @@ Warn and stop if the branch has no commits ahead of the default branch.
 
 Run pre-commit before opening a pull request, and before pushing commits onto one that already exists. It must pass. Do not open or push if it does not.
 
-From the repository root. Leave Node, npm, uv, pre-commit, and Python off the host.
+From the repository root. Leave Node and npm off the host.
+If `.venv` is missing, run `uv python pin 3.14` and `uv sync` first. Leave `.python-version` untracked.
 
 ```bash
-scripts/container.sh run --rm lint
+uv run poe lint
 ```
 
 Hooks may modify the working tree and then exit non-zero. When the tree changed:

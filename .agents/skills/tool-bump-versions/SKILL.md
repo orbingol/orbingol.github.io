@@ -29,10 +29,10 @@ For each `uses` line:
 
 File: [`.pre-commit-config.yaml`](../../../.pre-commit-config.yaml).
 
-Update hook `rev` values inside the lint container:
+Update hook `rev` values with the dev-group pre-commit. If `.venv` is missing, run `uv python pin 3.14` and `uv sync` first.
 
 ```bash
-scripts/container.sh run --rm lint uvx pre-commit autoupdate
+uv run pre-commit autoupdate
 ```
 
 Leave `additional_dependencies` (`prettier`, `prettier-plugin-astro`) for `app-bump-versions`, which owns `package.json`.

@@ -1,0 +1,55 @@
+# Poe tasks for orbingol.github.io.
+# See https://poethepoet.natn.io for more information.
+
+[tool.poe.tasks.up]
+help = "Start the site (detached). The proxy publishes the dev server."
+shell = """
+if [ -n "${access:-}" ]; then
+  export COMPOSE_PROFILES=access
+fi
+exec bash scripts/container.sh up ${build:+--build} ${foreground:+--foreground} proxy
+"""
+args = [
+  { name = "build", options = ["--build"], type = "boolean", default = false, help = "Rebuild images before starting." },
+  { name = "foreground", options = ["--foreground"], type = "boolean", default = false, help = "Run in the foreground." },
+  { name = "access", options = ["--access"], type = "boolean", default = false, help = "Also publish Astro on port 4321. Docker only." },
+]
+
+[tool.poe.tasks.down]
+help = "Stop the site."
+cmd = "bash scripts/container.sh down ${volumes:+--volumes}"
+args = [
+  { name = "volumes", options = ["-v", "--volumes"], type = "boolean", default = false, help = "Also remove named volumes." },
+]
+
+[tool.poe.tasks.logs]
+help = "Show service logs. Pass a service name, and --follow to stream."
+cmd = "bash scripts/container.sh logs ${follow:+--follow} ${service}"
+args = [
+  { name = "service", positional = true, default = "", help = "Service name (proxy, web, build, lint, favicons)." },
+  { name = "follow", options = ["--follow"], type = "boolean", default = false, help = "Stream new log lines." },
+]
+
+[tool.poe.tasks.pre-commit]
+help = "Run pre-commit hooks on all files."
+cmd = "pre-commit run --all-files"
+
+[tool.poe.tasks.lint]
+help = "Alias for pre-commit (run hooks on all files)."
+ref = "pre-commit"
+
+[tool.poe.tasks.format]
+help = "Format the tree with Prettier in the web container."
+cmd = "bash scripts/container.sh run --rm web npm run format"
+
+[tool.poe.tasks.format-check]
+help = "Check formatting with Prettier in the web container."
+cmd = "bash scripts/container.sh run --rm web npm run format:check"
+
+[tool.poe.tasks.favicons]
+help = "Regenerate PNG and ICO favicons from the SVG sources."
+cmd = "bash scripts/container.sh run --rm favicons"
+
+[tool.poe.tasks.site]
+help = "Build the production static site into ./dist."
+cmd = "bash scripts/container.sh run --rm build"
