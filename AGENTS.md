@@ -26,7 +26,8 @@ Astro + Tailwind. Images use Node.js 24 LTS. Astro telemetry is off (`ASTRO_TELE
 
 Run dev, build, lint, format, and favicon commands with `uv run poe`.
 Tasks are in [`.poe_tasks.toml`](.poe_tasks.toml). The container tasks call [`scripts/container.sh`](scripts/container.sh).
-Leave Node, npm, and pre-commit uninstalled on the host.
+`uv run poe lint` runs pre-commit from the dev group.
+Leave Node and npm uninstalled on the host.
 uv is a host tool. If `uv` is missing, ask the user to install it from [the uv docs](https://docs.astral.sh/uv/). Do not install uv.
 If `.venv` is missing, create it with Python 3.14. `.python-version` stays gitignored. Do not commit it.
 
@@ -39,7 +40,7 @@ The other host tools are Docker Compose or Apple `container` with [opossum](http
 
 `uv run poe up` starts the proxy (`--build`, `--foreground`, `--access`).
 `uv run poe logs` shows logs (`--follow`, optional service). `uv run poe down` stops the stack (`--volumes`).
-`uv run poe lint`, `uv run poe format`, `uv run poe favicons`, and `uv run poe site` are the container one-offs.
+`uv run poe lint` runs pre-commit. `uv run poe format`, `uv run poe favicons`, and `uv run poe site` are the container one-offs.
 
 `WEB_COMPOSE_RUNTIME=docker` or `WEB_COMPOSE_RUNTIME=opossum` selects the runtime. When unset, the script uses `docker compose` if it runs, otherwise opossum.
 
@@ -84,7 +85,7 @@ Copy an existing file under `src/content/projects/`. Schema: [`src/content.confi
 - `app-start-dev-server` — start, logs, stop, rebuild after lockfile changes
 - `app-build-site` — production build into `./dist`
 - `app-generate-favicons` — rasterize `public/favicon.svg` and `public/og-default.svg`
-- `app-run-linter` — pre-commit and Prettier through `uv run poe`
+- `app-run-linter` — pre-commit from the dev group, and Prettier in the web container
 - `app-bump-versions` — npm packages in `package.json` and the lockfile
 - `tool-bump-versions` — GitHub Actions SHAs, pre-commit revisions, Compose image tags
 - `tool-commit-changes` — split work into ordered commits on a branch

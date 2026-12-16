@@ -31,11 +31,11 @@ args = [
 ]
 
 [tool.poe.tasks.pre-commit]
-help = "Run pre-commit hooks in the lint container."
-cmd = "bash scripts/container.sh run --rm lint"
+help = "Run pre-commit hooks on all files."
+cmd = "pre-commit run --all-files"
 
 [tool.poe.tasks.lint]
-help = "Alias for pre-commit."
+help = "Alias for pre-commit (run hooks on all files)."
 ref = "pre-commit"
 
 [tool.poe.tasks.format]

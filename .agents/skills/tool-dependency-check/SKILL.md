@@ -10,7 +10,8 @@ description: >-
 
 From the repository root. Do not install missing host tools. Report each tool as present or missing, and give an install suggestion only for what is missing.
 
-Node, npm, and pre-commit stay off the host. The site tasks run those inside containers. Do not suggest installing them.
+Node and npm stay off the host. The site tasks run those inside containers. Do not suggest installing them.
+pre-commit is a dev dependency. `uv sync` installs it into `.venv`.
 uv is a host tool. If `.venv` is missing, create it with Python 3.14 (`uv python pin 3.14`, then `uv sync`).
 `.python-version` is gitignored. Do not commit it. Do not suggest installing a system Python.
 

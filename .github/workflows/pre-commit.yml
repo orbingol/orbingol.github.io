@@ -27,5 +27,8 @@ jobs:
         with:
           enable-cache: true
 
+      - name: Install package (dev deps)
+        run: uv sync --frozen
+
       - name: Run pre-commit
-        run: uvx pre-commit run --all-files
+        run: uv run poe pre-commit

@@ -4,7 +4,7 @@ Astro + Tailwind. Images use **Node.js 24 LTS**. Astro telemetry is off (`ASTRO_
 
 ## Requirements
 
-Leave Node and pre-commit off the host. They run in the images.
+Leave Node off the host. It runs in the images. `uv sync` installs pre-commit into `.venv`.
 
 Install [Docker](https://docs.docker.com/get-docker/). On a Mac, Apple `container` with [opossum](https://suruseas.github.io/opossum/) is an alternative.
 
@@ -40,7 +40,7 @@ See [`docker/Caddyfile`](docker/Caddyfile). The repo is bind-mounted, so edits h
 | `uv run poe up`           | Start the site (detached). Optional `--build`, `--foreground`, `--access` |
 | `uv run poe logs`         | Service logs. Optional service name. `--follow` streams                   |
 | `uv run poe down`         | Stop the site. `--volumes` drops named volumes                            |
-| `uv run poe lint`         | Pre-commit in the lint container                                          |
+| `uv run poe lint`         | Pre-commit on all files                                                   |
 | `uv run poe format`       | Prettier write in the web container                                       |
 | `uv run poe format-check` | Prettier check in the web container                                       |
 | `uv run poe favicons`     | Regenerate favicons from the SVG sources                                  |

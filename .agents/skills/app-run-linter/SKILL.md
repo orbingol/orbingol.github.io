@@ -1,6 +1,6 @@
 ---
 name: app-run-linter
-description: Runs pre-commit and Prettier with uv run poe. Use when linting, formatting, checking format, or preparing a commit.
+description: Runs pre-commit from the uv dev group, and Prettier in the web container. Use when linting, formatting, checking format, or preparing a commit.
 ---
 
 # Lint and format
@@ -16,7 +16,7 @@ Same hooks as [`.github/workflows/pre-commit.yml`](../../../.github/workflows/pr
 uv run poe lint
 ```
 
-The `lint` image has Node.js 24, git, and uv. Hooks may modify files in the working tree (whitespace, Prettier).
+Hooks may modify files in the working tree (whitespace, Prettier). The Prettier hook installs its own Node environment in the pre-commit cache.
 
 ## Prettier
 
