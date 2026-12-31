@@ -15,17 +15,18 @@
     "format:check": "prettier --plugin prettier-plugin-astro --check ."
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.4.7",
-    "marked": "^18.0.7",
-    "tailwindcss": "^4.3.3"
+    "@astrojs/sitemap": "^3.7.8",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "marked": "^18.4.5",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2"
   },
   "overrides": {
+    "css-select": "7.0.0",
     "css-what": "8.1.0"
   }
 }
