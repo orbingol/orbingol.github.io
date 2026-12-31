@@ -26,5 +26,5 @@ repos:
         entry: bash scripts/pre-commit-prettier.sh
         files: ^.*\.(astro|js|mjs|cjs|ts|css|html|json|md|yml|yaml)$
         additional_dependencies:
-          - prettier@3.10.1
+          - prettier@3.10.3
           - prettier-plugin-astro@1.1.2
